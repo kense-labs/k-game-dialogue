@@ -1,4 +1,4 @@
-namespace core;
+namespace game_dialogue_core;
 
 import std;
 
