@@ -15,14 +15,14 @@ struct DialogueResult {
     next_node: i64  = -1,
 }
 
-fn dialogue_diagnostic(rc: i64) -> const u8[:] {
+inline fn dialogue_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "choice_index_out_of_bounds"; }
     if rc == 2 { return "dialogue_condition_not_met"; }
     return "unknown_error";
 }
 
-fn choose_reply(req: DialogueChoice&) -> DialogueResult {
+inline fn choose_reply(req: DialogueChoice&) -> DialogueResult {
     if req.choice_count <= 0 || req.choice_idx < 0 || req.choice_idx >= req.choice_count {
         return DialogueResult { ok: false, rc: 1, .. };
     }
